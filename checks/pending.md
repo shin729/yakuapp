@@ -1,132 +1,14 @@
 # yakuapp 未対応リスト（未対応のみ）
 
-routineの発見事項を追記するファイル。修正はClaude Code（ローカル）が実施し、完了したら行を削除して checks/done.md に移す。
+routineの発見事項を追記するファイル。修正はClaude Code（ローカル）が実施し、完了したら行を削除する。
 過去の全履歴: checks/pending_full_20261002.md（バックアップ・読まなくてよい）
 
-- [ ] [2026-08-01] 欠損確認: hf.json / NNT: null 8件（スピロノラクトン（HFpEF）・フロセミド・アゾセミド・トルバプタン・ジゴキシン（心不全）・アジルサルタン・アコラミジス・マバカマテン）→ 症状改善薬・エビデンス未確立薬中心で他ファイル同様の意図的null疑いだが未確定。efficacy_star・cautionは全31件で値あり（欠損なし）
-- [ ] [2026-08-01] 欠損確認: hf.json / タファミジス・アコラミジス（ともにcategory="HFpEF治療薬"）にstart_dose・target_dose・mortality_benefitキーが無い → 同カテゴリの他3剤（エンパグリフロジン(HFpEF)・ダパグリフロジン(HFpEF)・スピロノラクトン(HFpEF)）は同キーを保持しており不統一。高血圧治療薬14件は同キーなしで統一されているため意図的パターンの可能性もあるが、タファミジス/アコラミジスはHFpEF治療薬カテゴリ内での不統一なので要確認
-- [ ] [2026-08-01] 統一感: hf.json / name重複3件がカテゴリ違いにも関わらず無サフィックスのまま（エナラプリル: HFrEF/高血圧治療薬、カンデサルタン: HFrEF/高血圧治療薬、スピロノラクトン: HFrEF/高血圧治療薬）→ ビソプロロール「（心不全）」、エンパグリフロジン／ダパグリフロジン「（HFpEF）」のようなカテゴリ区別サフィックスが付いておらず不統一
-- [ ] [2026-08-01] 統一感: hf.json / brand欄の複数規格区切り文字が不統一（ニフェジピン「アダラート・アダラートCR」＝中点区切り　vs　タファミジス「ビンダケル / ビンマック」＝スラッシュ区切り）
-- [ ] [2026-08-01] インフラ: .git/index.lock がstale状態で残存しrm/mv/os.removeいずれもOperation not permitted（所有者・パーミッションは正常）→ git add/commit/push不可。加えて `git diff` で全data/*.json・app.js等ほぼ全ファイルが丸ごと差分表示（内容はUTF-8正常だがgit側HEAD/インデックスがmojibake化＝2026-05-15記載のインデックス破損と同系統の問題が再発/未解消の可能性）。本セッションではchecks/pending.md編集は完了・保存済みだがgit commit/pushは未実施。次回セッションでのgit状態確認・手動修復が必要
-- [ ] [2026-06-19] 妊娠harmonize（候補・要判断）: 生物学的製剤のpregnancyが△（TNF/IL-12/23/IgE/α4β7系：06-05で△化）と×（IL-17/IL-23の一部・IL-5・TSLP・抗VEGF等）で混在。抗VEGF（眼内・発生にVEGF必須）等は×が妥当だが、IL-17/IL-23系の×は授乳同様に過保守の可能性。ただし妊娠はIgG胎盤移行で個別性が高く一律化は不可→薬剤群ごとに精査が必要。授乳ほど単純でないため候補として記録 → **ユーザー方針（2026-06-27）で「気づいた時の作業」として保留**（要判断・低優先・唯一の積み残し）
-- [ ] [2026-06-28] 販売中止: gyneco.json / デクロレリン（スプレキュア）→ スプレキュア点鼻液0.15%（一般名：ブセレリン酢酸塩・GnRH誘導体）は2025年1月クリニジェンが製造販売中止通知・経過措置期限2026年3月31日で薬価削除済み・後発品なし。name欄「デクロレリン」はスプレキュアの一般名ブセレリン酢酸塩と異なる可能性あり（デスロレリンとの混同か）。いずれにせよ本剤は薬価削除済みのためgyneco.jsonから削除推奨
-- [ ] [2026-06-29] 網羅: liver.json / ペグインターフェロン α-2a（ペガシス）未掲載 → B型慢性活動性肝炎に対するHBe血清変換・HBsAg消失を目指す有限治療（48週）の選択肢。若年・HBeAg陽性・高ALT・肝硬変なし・ジェノタイプA/Bの症例に適応可能。核酸アナログ長期投与回避の観点から日本肝臓学会ガイドライン記載あり
-- [ ] [2026-07-01] 販売中止チェック: respiratory.json / ロフルミラスト（ダクサス）→ 経口PDE4阻害薬・COPDの内服適応として**日本では未承認**（EU/US承認済みだが日本は田辺三菱が開発権返上・薬価収載なし）。respiratory.jsonへの掲載妥当性要確認（販売中止ではなく「当初より日本未承認」の問題）。外用皮膚科製剤は佐藤製薬がライセンス取得（2024年）で今後別適応で上市予定だが、COPD経口薬としては現時点で処方不可
-- [ ] [2026-07-02] カテゴリ網羅チェック: ophthalmo.json（全21件・緑内障10/AMD4/ドライアイ3/感染性眼疾患4）→ 以下のサブカテゴリ・薬剤が丸ごと未掲載
-- [ ] [2026-07-03] 統一感: renal.json / evidence フィールド形式不統一 → 12件が著者長形式「Author E et al. Journal Year;vol:pp（PMID:XXXXX）」のまま（フロセミド・トラセミド・アゾセミド・ヒドロクロロチアジド・トリクロルメチアジド・インダパミド・スピロノラクトン・エプレレノン・エサキセレノン・トリアムテレン・ジルコニウムシクロシリケート・テナパノル）。他14ファイル（gi/oncology/ortho/ophthalmo/antiseptic/urology/gyneco/derma/immune/blood/endocrine/diabetes/nutrition/lifestyle/arrhythmia/antivirals/hf/pain/sleep_anxiety等）は2026-05-25〜27に標準形式「試験名（雑誌 年 PMID:XXXXX）」／「著者 et al.（雑誌 年 PMID:XXXXX）」へ統一済みだが、renal.jsonはその一括修正対象から漏れていたとみられる。セベラマー塩酸塩「RIND試験（Kidney Int 2002 PMID:12164899）」・炭酸ランタン「Finn et al.（Clin Nephrol 2004 PMID:15461099）」・パチロマー「Cañas et al.（BMC Nephrol 2023 PMID:37016309）」の3件は標準形式済み、ガイドライン引用3件（ポリスチレンスルホン酸Ca/Na・炭酸カルシウム）は現状のまま問題なし → 残り12件を標準形式へ統一推奨（data/*.json編集はユーザー承認後）
-- [ ] [2026-07-04] 販売中止チェック: renal.json / トリアムテレン → 先発（トリテレン・カプセル50mg、住友ファーマ）が2024年10月販売中止発表、経過措置期間は2026年4月満了済み（本日2026-07-04時点で経過措置終了後）。後発品（日本ジェネリック等）も2026年5〜6月頃に順次販売中止・経過措置は2027年3月31日までのものあり。単剤としての新規供給は事実上終了に向かっている状況で、配合剤としての存続有無は未確認。renal.jsonのトリアムテレン単剤記載の妥当性を要確認
-- [ ] [2026-07-06] 誤記（要確認）: antifungals.json / アニデュラファンギン（エキノカンジン系）のbrand欄「エラスポー」が誤り。エラスポー（エラスポール）はシベレスタットナトリウム水和物（好中球エラスターゼ阻害薬・急性肺障害治療薬）の商品名で全く別の薬剤。アニデュラファンギンの正しい商品名はKEGG DRUG (D03211) によれば米国ERAXIS（エラキシス）のみ登録・分類上<US>表記で日本未承認の可能性が高い（日本ではミカファンギン・カスポファンギンの2剤のみエキノカンジン系承認、との複数情報あり）。要確認: (1) アニデュラファンギンの日本承認・薬価収載有無を一次情報（PMDA/添付文書）で確認、(2) 未承認なら掲載継続の是非をユーザーに相談、(3) 承認済みと判明した場合は正しい商品名に修正。data/*.json編集はユーザー承認後
-- [ ] [2026-07-06] インフラ: .git/index.lock が前回実行（2026-07-05 08:07作成）から残存・Operation not permitted で削除不可（rm/mv/python os.remove全て失敗・OneDriveのFUSEマウント特有の問題とみられる）。加えて git status で全data/*.json・app.js等31ファイルがunstaged modifiedとして表示（改行コード等の差分の可能性、diffの規模から実内容変更ではないと推測）。git add/commit/push が実行不可のため本日分のpending.md更新はディスク上のみでコミット未了。次回実行時に手動確認・復旧が必要（ローカルのClaude Codeでの対応を推奨）
-- [ ] [2026-07-05] カテゴリ網羅チェック: antiseptic.json（全5件：ポビドンヨード・クロルヘキシジン・消毒用エタノール・次亜塩素酸ナトリウム・ベンザルコニウム塩化物）→ 医療用消毒薬の主要薬に抜けあり。Web検索で確認（日医working guide・健栄製薬・丸石製薬等の消毒薬一覧と照合）
-- [ ] [2026-07-09] インフラ緊急: 前回実行（2026-07-07）がタイムアウトまたはクラッシュにより書き込み途中で中断し、checks/pending.md と data/nutrition.json の2ファイルがディスク上でファイル末尾が不完全なUTF-8バイト列のまま破損（末尾が文字の途中で切れ、JSON/Markdownとして不正）していることを本セッションで発見。pending.md は本セッションで復旧済み（上記1項目を補完）。data/nutrition.json は破損したまま未修復（本セッションでは修正しない・data/*.json編集禁止ルールのため）→ git HEAD版（44940バイト・23件・正常なJSON）と現在のディスク上ファイル（38188バイト・JSONパース不可）で内容が異なる。次回実行時またはユーザーによる手動対応で `git checkout HEAD -- data/nutrition.json` 等での復元を推奨（ただしHEAD版が最新の正しい内容か要確認）。加えて.git/index.lockが2026-07-05 08:07作成のまま依然残存（本セッションでもrm/os.remove共にOperation not permittedで削除不可・OneDriveのFUSEマウント特有の問題が継続）。git status上は全data/*.json・app.js等が改行コード差分と思われるunstaged modifiedのまま。git add/commit/pushは本セッションでも実行不可見込み・ローカルのClaude Codeでの復旧を強く推奨
-- [ ] [2026-07-10] カテゴリ網羅チェック: ent.json（耳鼻科領域、全22件）→ 点鼻ステロイド薬に抜けあり。国内主要4製品（アラミスト・ナゾネックス・エリザス・フルナーゼ）のうちモメタゾン（ナゾネックス相当、副鼻腔炎カテゴリに掲載）のみで他3剤未掲載
-- [ ] [2026-07-10] インフラ継続: .git/index.lock（2026-07-05 08:07作成）が本セッションでも残存・rm実行してもOperation not permittedで削除不可（前回同様、OneDriveのFUSEマウント特有の問題が継続中）。git status上も全data/*.json・app.js等31ファイルがunstaged modifiedのまま変化なし。data/nutrition.jsonは前回発見の破損（末尾不正なUTF-8バイト列でJSONパース不可）が本セッションでも未修復のまま確認（修正はルール上不可）。git add/commit/pushは本セッションも実行不可見込み。3回連続で同一インフラ障害が継続しており、ローカルのClaude Codeでの.git/index.lock削除・nutrition.json復元（git checkout HEAD -- data/nutrition.json等）が強く必要
-- [ ] [2026-07-11] 販売中止チェック: renal.json / トリアムテレン（前回2026-07-04の残課題）→ Web検索および住友ファーマ公式サイトで確認。先発トリテレン・カプセル50mgは公式製品ページで現在「経過措置期間満了（2026年4月）」と明記（2024年10月販売中止発表→2025年11月経過措置品目移行→2026年4月満了）。後発品（京都薬品製など）も経過措置期限2026年3月31日と案内されており、本日時点（2026-07-11）で先発・後発とも経過措置が終了済み。両者とも薬価基準から削除され単剤としての流通は事実上終了したとみられる（トリアムテレン配合剤の存否は本セッションでは未確認）。renal.jsonのトリアムテレン単剤記載について、削除またはアミロライド等代替薬への差し替え検討をユーザーに要相談。data/*.json編集はユーザー承認後
-- [ ] [2026-07-12] カテゴリ網羅チェック: urology.json（全16件：前立腺肥大6/過活動膀胱6/ED4）→ 排尿障害・神経因性膀胱カテゴリが丸ごと未掲載であることをWeb検索で確認
-- [ ] [2026-07-12] インフラ継続: .git/index.lock（2026-07-05 08:07作成、前回07-11時点では一時的に解消していたが本セッションで再出現）が残存・rm/mv/python os.remove全て「Operation not permitted」で削除不可。原因を調査したところ、本フォルダはOneDrive同期フォルダのFUSEマウント（fuse, user_id=0/group_id=0, allow_other）であり、当該マウントブリッジ経由ではunlink操作自体が許可されていない模様（ファイル所有権はセッションユーザー自身で通常権限は0700だが削除不可）。git add/commitともに「Unable to create .git/index.lock: File exists」で失敗・pushも未実施。本ルーティンによるpending.md更新はディスク上（OneDrive同期）には反映済みだが、git履歴には未反映。ローカルのClaude Code（OneDriveマウントを介さない環境）での.git/index.lock削除・commit/pushが引き続き必要
-- [ ] [2026-07-14] 販売中止チェック: antibiotics.json / エンビオマイシン（ツベラクチン筋注用1g・旭化成ファーマ）→ Web検索で確認。旭化成ファーマ公式Pharma DIGITALサイトの製品別基本情報ページが「ツベラクチン筋注用1g【販売中止品】」と明記し、販売中止品一覧にも掲載。KEGG MEDICUS（2026/06/17版、japic_code=00055742）で検索しても「該当する医療用医薬品情報は登録されていません」で該当なし＝添付文書DBからも削除済み。後発品は元々存在しない単剤（先発のみのニッチな抗結核抗生物質）のため、先発・後発いずれの薬価収載もなし→ルール上「販売中止」に該当。antibiotics.jsonからの削除を検討要（他65件は今回未確認）。data/*.json編集はユーザー承認後
-- [ ] [2026-07-14] インフラ継続: .git/index.lock（タイムスタンプ2026-07-11 08:07、今回セッションでも残存）によりgit add/commitが「Unable to create .git/index.lock: File exists」で失敗（rm -fもOperation not permittedで削除不可、従来通りOneDrive FUSEマウントの制約）。本ルーティンによるpending.md更新はディスク上には反映済みだがgit未反映。ローカルのClaude Codeでの.git/index.lock削除・commit/pushが引き続き必要
-- [ ] [2026-07-15] カテゴリ網羅チェック: arrhythmia.json（全23件：AFレートコントロール6/AFリズムコントロール8/心室性不整脈5/SVT4）→ Class Ia/Ib系の主要薬に抜けありをWeb検索で確認（特定薬剤治療管理料の対象不整脈用剤リストと照合）
-- [ ] [2026-07-15] インフラ継続: .git/index.lock（タイムスタンプ2026-07-11 08:07、今回セッションでも残存）によりgit add/commitが引き続き失敗（rm -fもOperation not permittedで削除不可）。本ルーティンによるpending.md更新はディスク上には反映済みだがgit未反映。ローカルのClaude Codeでの.git/index.lock削除・commit/pushが引き続き必要
-- [ ] [2026-07-17] インフラ緊急: 前回セッション（2026-07-16、販売中止チェック antiseptic.json）の書き込みが途中で中断し、checks/pending.md 末尾が不完全なUTF-8バイト列のまま破損（「クロルヘキシジン〔ヒビ」で切れ、以降の内容が消失）していることを本セッション冒頭で発見。同種の破損は2026-07-09にも発生済み（今回で2回目）。破損分（antiseptic.jsonの販売中止チェック結果）は本セッションでは復元不可のため当該エントリを削除し、直前の正常な07-15エントリまでを保持して復旧。再検証は次回B種チェック時に要実施。.git/index.lockは今回セッションでも2026-07-11 08:07作成のまま残存・rm実行してもOperation not permittedで削除不可（07-11以降7日連続で解消せず、OneDrive FUSEマウント特有の制約が長期化）。git add/commit/pushは本セッションも実行不可見込み。ローカルのClaude Codeでの.git/index.lock削除・pending.md/data破損の恒久対応が強く必要（7日以上未解消のため優先度高）
-- [ ] [2026-07-17] 欠損確認・統一感チェック: diabetes.json 全41件 → NNT・efficacy_star・cautionの欠損状況を確認。caution欄は全41件で欠損なし。NNTは33件で欠損：うちインスリン製剤17件全て（超速効型5・速効型/中間型2・持続型5・混合型4）はNNT・efficacy_star両方が欠損しており、ent.json等で確認済みの「インスリン/外用薬等はNNT行自体なし」という意図的パターンと同様と推定。一方、インスリン以外にも16件がNNT欠損（チルゼパチド、ピオグリタゾン・アカルボース・ボグリボース・イメグリミンの経口薬4剤、DPP-4阻害薬6剤〔シタグリプチン・リナグリプチン・アログリプチン・テネリグリプチン・トレラグリプチン・経口セマグルチド〕、SU薬/グリニド薬6剤）が該当し、efficacy_starは記載あり。同カテゴリ「経口薬・心腎保護系」内でSGLT2阻害薬3剤＋フィネレノンはNNT記載ありなのに対しDPP-4阻害薬6剤のみ欠損という差が見られ、心血管・腎アウトカム試験の有無を反映した意図的な差異の可能性が高いが要ユーザー確認（誤って未入力の可能性も否定できず）。
-- [ ] [2026-07-19] カテゴリ網羅チェック: endocrine.json（全13件：甲状腺6/下垂体4/副甲状腺3）→ 主要薬の抜けをWeb検索で確認
-- [ ] [2026-07-19] インフラ継続: .git/index.lock（2026-07-11 08:07作成のまま）が今回も残存・rm実行はOperation not permittedで失敗、git add/commitは「Unable to create .git/index.lock: File exists」で失敗（8日連続未解消）。本ルーティンによるpending.md更新はディスク上（OneDrive同期）には反映済みだがgit履歴には未反映。ローカルのClaude Codeでの.git/index.lock削除・commit/pushが引き続き必要
-- [ ] [2026-07-20] 欠損確認・統一感チェック: gi.json 全73件 → NNT・efficacy_star・cautionの欠損状況とbrand表記統一感を確認。efficacy_star・cautionは全73件で欠損なし。NNTはキー自体が10カテゴリ中8カテゴリ（便秘薬・整腸剤・消化酵素胆汁系・下痢止め・胃酸分泌抑制薬・粘膜防御薬・機能性消化管疾患・漢方）で存在せず（意図的null、他ファイルと同じ「NNT行なし」パターン）。「悪心・嘔吐」6件は全件キーあり・うちドンペリドン/プロクロルペラジンの2件がnull（古い世代の制吐薬でRCTエビデンス乏しく意図的と推定）。「潰瘍性大腸炎・クローン病」20件は全件NNT記載あり。
-- [ ] [2026-07-20] インフラ継続: .git/index.lock（2026-07-11 08:07作成のまま）が今回も残存・rm実行はOperation not permittedで失敗、git add/commitは「Unable to create .git/index.lock: File exists」で失敗（9日連続未解消）。本ルーティンによるpending.md更新はディスク上（OneDrive同期）には反映済みだがgit履歴には未反映。ローカルのClaude Codeでの.git/index.lock削除・commit/pushが引き続き必要
-- [ ] [2026-07-21] インフラ継続: .git/index.lock（2026-07-11 08:07作成のまま、10日連続未解消）。今回はmvコマンドで.git/index.lock.bakへの退避に成功し、git add/git statusは正常動作を確認（ただしgit objects配下で「unable to unlink tmp_obj_*: Operation not permitted」警告が別途発生、原因はOneDriveクラウド同期によるファイルロックと推定）。過去にも同種の.bak/.bak2/.bak3等の退避ファイルが複数残存しており、rename操作自体は繰り返し必要になっている模様。git commit/pushの最終成否は本ルーティン末尾のgit操作結果を参照
-- [ ] [2026-07-22] インフラ継続: .git/index.lock（2026-07-11 08:07作成のまま）は今回mvで.git/index.lock.bak2へ退避しcommitには成功（objects配下tmp_obj_*とHEAD.lockのunlink不可警告は出るが実害なし）。ただしgit pushが「fatal: could not read Username for 'https://github.com'」で失敗（このサンドボックス環境にGitHub認証情報が設定されていないため。lock問題とは別原因）。commit 3bcfe26はローカルには存在するがorigin/masterには未反映。ローカルのClaude Code環境でのgit push実行が必要
-- [ ] [2026-07-24] 販売中止チェック: allergy.json 第1世代抗ヒスタミン薬4件（クロルフェニラミン/ポララミン、ジフェンヒドラミン/レスタミン・ベナドリル、ヒドロキシジン/アタラックスP、プロメタジン/ピレチア・ヒベルナ）をWeb検索確認。
-- [ ] [2026-07-25] インフラ継続: .git/index.lock・.git/HEAD.lock（OneDrive同期由来と推定、継続発生）は今回もmvでbak_<timestamp>へリネームして解消しcommit（d4b5965）成功。ただしgit pushが「fatal: could not read Username for 'https://github.com'」で失敗（サンドボックス環境にGitHub認証情報未設定・07-22と同じ原因）。commitはローカルには存在するがorigin/masterには未反映。ローカルのClaude Code環境でのgit push実行が必要
-- [ ] [2026-07-26] インフラ継続（2回目実行分）: 前回実行分の checks/pending.md 更新（販売中止チェック gi.jsonポリカルボフィルカルシウム）がcommit未了のまま残っていたため、本実行でgit add/commit（000eb0d）を完了。しかしgit pushが再び「fatal: could not read Username for 'https://github.com'」で失敗（07-22・07-25と同じ原因、サンドボックスにGitHub認証情報未設定）。commitはローカルに存在するがorigin/masterには未反映。ローカルのClaude Code環境でのgit push実行が必要（累積：未push commitが複数残っている可能性あり、要確認）
-- [ ] [2026-07-27] インフラ継続: 本セッションのcommit（893da92）は成功したが、git pushが引き続き「fatal: could not read Username for 'https://github.com'」で失敗（サンドボックスにGitHub認証情報未設定・07-22以降繰り返し発生）。commitはローカルに存在するがorigin/masterには未反映。ローカルのClaude Code環境でのgit push実行が必要
-- [ ] [2026-07-28] カテゴリ網羅チェック: ortho.json（全9件：筋弛緩薬5〔エペリゾン・チザニジン・バクロフェン・クロルフェネシンカルバメート・ダントロレン〕/変形性関節症4〔ヒアルロン酸Na関節内注射・ロキソプロフェン貼付薬・アセトアミノフェン・セレコキシブ〕）→ 主要薬の抜けをWeb検索で確認。骨粗鬆症薬（ビスホスホネート等14剤）はlifestyle.jsonに別掲載済み・NSAIDs経口薬（ロキソプロフェン錠・ジクロフェナク等8剤）はpain.jsonに別掲載済みのためortho.jsonの対象外＝重複なし、と判断。
-- [ ] [2026-07-28] インフラ継続: .git/HEAD.lock・.git/index.lock（2026-07-27 08:06作成のまま残存）を確認。git statusは正常動作（lockファイルは実害なし、過去と同様のOneDrive同期由来と推定）。作業ツリーに本ルーティン対象外のdata/*.json多数・app.jsが「modified」表示されており、引き続きpending.md以外はステージしない方針で対応。またgit statusで「ahead of origin/master by 1 commit」（893da92が未push）を確認。
-- [ ] [2026-07-29] フィールド欠損チェック・統一感チェック: ortho.json 全9件 → NNT・efficacy_star・cautionの欠損状況とname/brand表記統一感を確認。efficacy_star・cautionは全9件で欠損なし。NNTはクロルフェネシンカルバメート・ダントロレンの2件がnull（前者はエペリゾンと同等効果とされるが数値化エビデンスなし、後者はCochraneでAshworthスケール変化量のみでNNT算出不可）→他ファイルと同様の意図的null濃厚だが要ユーザー確認。
-- [ ] [2026-07-29] インフラ継続: .git/HEAD.lock・.git/index.lock（2026-07-27作成のまま残存）を今回もmvでbak_<timestamp>へリネームして解消しcommit（c5e675e）成功。ただしgit pushが引き続き「fatal: could not read Username for 'https://github.com'」で失敗（07-22以降繰り返し発生・サンドボックスにGitHub認証情報未設定）。commitはローカルに存在するがorigin/masterには未反映。ローカルのClaude Code環境でのgit push実行が必要（未push commitが累積中）
-- [ ] [2026-07-30] インフラ継続: .git/index.lock（2026-07-29作成のまま残存）を今回もmvでbak_<timestamp>へリネームして解消。commit後にgit pushを試行（結果は本コミットのpush成否を参照）。
-- [ ] [2026-07-31] カテゴリ網羅チェック: liver.json（全9件：慢性C型肝炎DAA3〔マヴィレット・ハーボニー・エプクルーサ〕/慢性B型肝炎核酸アナログ2〔エンテカビル・テノホビルアラフェナミド〕/NAFLD・NASH・PBC1〔ウルソ〕/肝性脳症2〔ラクツロース・リファキシミン〕/肝庇護薬1〔強力ネオミノファーゲンシー〕）→ 主要薬の抜けをWeb検索で確認。
-- [ ] [2026-08-03] カテゴリ網羅チェック: hf.json（全33件：HFrEF予後改善薬11〔ARNI・ACEi・ARB・MRA×2・βB×2・SGLT2i×2・イバブラジン・ベルイシグアト〕/HFpEF治療薬4/症状改善・体液管理4〔フロセミド・アゾセミド・トルバプタン・ジゴキシン〕/高血圧治療薬11/ATTR心アミロイドーシス2〔タファミジス・アコラミジス〕/閉塞性HCM1〔マバカマテン〕）→ 主要薬の抜けをWeb検索で確認。
-- [ ] [2026-08-03] インフラ継続: .git/index.lock が今回もstale状態で残存し、mv/rm両方でOperation not permitted（過去のような一時的ロックではなく再現性のある恒久ブロック疑い）。3分制限のためgit add/commit/push未実施のまま切り上げ。checks/pending.md編集はディスクに保存済み（Edit経由）。次回セッションで.git状態の詳細調査・手動修復が必要（累積：未commit/未push分が本セッション分含め蓄積中）
-- [ ] [2026-08-04] インフラ継続: git commitはHEAD.lock問題を`git write-tree`+`git commit-tree`+refs/heads/masterへの直接上書きで回避し成功（cf34d27）が、`git push origin master`が別原因で失敗：`fatal: could not read Username for 'https://github.com'`。credential.helper=storeは設定済みだが認証情報ファイル（~/.git-credentials等）が本sandbox環境に存在せず、gh CLIも未インストール。これはOneDrive/lock問題とは独立した認証情報の欠如で、sandbox側の環境設定（トークン配置）がない限りpushは毎回失敗する見込み——ユーザー側でcredential設定が必要。ローカルコミットは正常に蓄積されており内容の損失はない（origin/masterより進んだコミットが今回分含め7件累積）。
-- [ ] [2026-08-06] カテゴリ網羅チェック: allergy.json（全32件：抗ヒスタミン薬17〔第2世代非鎮静7・第2世代低鎮静4/軽鎮静2・双作用1・第1世代鎮静4〕/ロイコトリエン拮抗薬2/TXA2・PGD2拮抗薬1/肥満細胞安定化薬2/生物学的製剤7/アレルゲン免疫療法3）→ 主要薬の抜けをWeb検索で確認。
-- [ ] [2026-08-08] 販売中止チェック: allergy.json 抗ヒスタミン薬17剤のうち8剤をWeb検索確認（「薬剤名 販売中止 2025 2026」、時間制限のため前半のみ実施）。
-- [ ] [2026-08-09] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04と同一原因＝sandbox内に認証情報なし）。commit自体はindex.lock/HEAD.lock/master.lock問題をGIT_INDEX_FILE退避＋refs/heads/master直接上書きで回避し成功（7d7f7dc）。origin/masterより14コミット先行した状態が未pushのまま累積中。ユーザー側でのcredential設定（gh authまたはPAT配置）が必要。
-- [ ] [2026-08-10] カテゴリ網羅チェック: antibiotics.json（全66件：ペニシリン系7／セファロスポリン第1世代2・第2世代4・第3世代8・第4世代1／カルバペネム系6／マクロライド系3／テトラサイクリン系3／フルオロキノロン系5／アミノグリコシド系5／グリコペプチド系2／その他20〔ST合剤・抗結核薬・新規βラクタマーゼ阻害薬配合剤セフィデロコル/セフタロリン/セフトロザン・タゾバクタム/セフタジジム・アビバクタム等含む〕）→ 主要薬の抜けを確認。
-- [ ] [2026-08-11] フィールド欠損・統一感チェック: antibiotics.json（全66件）
-- [ ] [2026-08-11] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、認証情報未設定は08-04/08-09と同一原因）。commit自体はGIT_INDEX_FILE退避＋refs/heads/master直接上書きで回避し成功（f4f90ba）。origin/masterより2コミット先行のまま未push。ユーザー側でのcredential設定（gh authまたはPAT配置）が必要。
-- [ ] [2026-08-12] 販売中止チェック: antibiotics.json 66剤中、旧世代・注射薬中心に4剤をWeb検索確認（「薬剤名 販売中止 2025 2026」、時間制限内のため部分実施）。
-- [ ] [2026-08-12] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04/08-09/08-11と同一原因）。commit自体はGIT_INDEX_FILE退避＋refs/heads/master直接上書きで回避し成功（7688e17）。origin/masterより4コミット先行のまま未push。ユーザー側でのcredential設定（gh authまたはPAT配置）が必要。
-- [ ] [2026-08-13] カテゴリ網羅チェック: antibiotics.json（66件・全カテゴリのname/class集計で再確認）
-- [ ] [2026-08-13] インフラ継続: .git/index.lock がstale状態で残存し rm 不可（Operation not permitted、2026-08-01記載の問題が再発／未解消）。GIT_INDEX_FILE退避での write-tree も `.git/objects/e6/tmp_obj_*` のunlinkで同エラーが発生し失敗（FUSEマウント固有の問題の可能性、`mount`出力で type fuse 確認）。今回はchecks/pending.md編集のみディスクに保存済み・git commit/push未実施。ユーザー側でのgit状態の手動修復（.git/index.lock削除・objects配下の破損tmpファイル整理）が必要。
-- [ ] [2026-08-14] フィールド欠損・統一感チェック: antifungals.json（全19件・未実施ファイルから選定）
-- [ ] [2026-08-14] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04/08-09/08-11/08-12と同一原因＝sandbox内に認証情報なし）。commit自体は.git/HEAD.lock/index.lockのstale残存（unlink不可）をwrite-tree＋commit-tree＋refs/heads/master直接上書きで回避し成功（a03636d）。origin/masterより6コミット先行のまま未push。ユーザー側でのcredential設定（gh authまたはPAT配置）が必要。
-- [ ] [2026-08-16] カテゴリ網羅チェック: respiratory.json（全51件・呼吸器疾患薬）
-- [ ] [2026-08-16] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04/08-09/08-11/08-12/08-14と同一原因＝sandbox内に認証情報なし）。加えて.git/index.lock・refs/heads/master.lockがstale残存し通常のcommit/update-refが不可（08-13/08-14既知の問題、継続）。今回はGIT_INDEX_FILE退避＋write-tree＋commit-tree＋refs/heads/master直接上書きで回避しコミット成功（af1da69）。origin/masterより9コミット先行のまま未push。ユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-17] フィールド欠損・統一感チェック: antiseptic.json（全5件・消毒薬）
-- [ ] [2026-08-17] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因＝sandbox内に認証情報なし）。加えてワーキングツリーにapp.js・data/*.json多数（allergy/antifungals/antiseptic/antivirals/arrhythmia/derma/endocrine/ent/gi/gyneco/immune/liver/oncology/ophthalmo/ortho/pain/sleep_anxiety/urology等）の未staged差分が存在（挿入行数=削除行数で一致しており改行コード等の差分の可能性、内容編集ではなさそうだが本ルーチンでは関与せず・data/*.json未編集ルール遵守）。またchecks/pending.mdのstaged版が2026-08-10時点の古い内容のまま残存（前回までのgit復旧回避策の副作用の可能性）。今回はchecks/pending.mdのみ`git add`して再ステージし、通常のcommit/pushを試行。失敗時は従来通りwrite-tree等の回避策を使用。ユーザー側でのcredential設定（gh authまたはPAT配置）とワーキングツリー差分の確認が必要。
-- [ ] [2026-08-18] 販売中止チェック: antibiotics.json残58剤のうちペニシリン系残り3剤を確認（「薬剤名 販売中止 2025 2026」、時間制限内のため部分実施）。
-- [ ] [2026-08-19] カテゴリ網羅チェック: antibiotics.json（全66件・全35クラスのname/class集計で再確認）
-- [ ] [2026-08-19] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。加えて.git/index.lock・HEAD.lock・refs/heads/master.lockがstale残存し通常のadd/commit/update-refが不可（08-13以降既知・継続）。今回はGIT_INDEX_FILE退避＋write-tree＋commit-tree＋refs/heads/master直接上書きで回避しコミット成功（5ca8d72）。origin/masterより13コミット先行のまま未push。ユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-20] 販売中止チェック: antibiotics.json残55剤のうちセファロスポリン第1〜4世代15剤中6剤を確認（「薬剤名 販売中止 2025 2026」、時間制限内のため部分実施）。
-- [ ] [2026-08-20] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。加えて.git/index.lock・HEAD.lock・refs/heads/master.lockがstale残存（08-13以降既知・継続）。今回もGIT_INDEX_FILE退避＋write-tree＋commit-tree＋refs/heads/master直接上書きで回避しコミット成功（a40b1af）。origin/masterより14コミット先行のまま未push。ユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-21] カテゴリ網羅チェック: pain.json（鎮痛薬、59剤、8カテゴリ）を確認。
-- [ ] [2026-08-21] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lock・index.lock・refs/heads/master.lockもstale残存し削除不可（Operation not permitted、08-13以降既知・継続）。今回はcommit-tree生成後、refs/heads/masterファイルを直接上書きしてコミット反映（871ea8e）。origin/masterより17コミット先行のまま未push。ユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-22] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。stale lockファイル（HEAD.lock・index.lock・refs/heads/master.lock）も引き続き削除不可（Operation not permitted）。今回もGIT_INDEX_FILE退避＋write-tree＋commit-tree＋refs/heads/master直接上書きでコミット成功（e6955e0）。origin/masterより18コミット先行のまま未push。対応は変わらずユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-22] フィールド欠損チェック・統一感チェック: antivirals.json（26剤）を確認。
-- [ ] [2026-08-23] 販売中止チェック: antibiotics.json残り9剤（第3世代セフェム6剤・第4世代セフェピム・βラクタマーゼ阻害薬配合セフェム3剤）およびカルバペネム系5〜6剤のうち、時間制限内で優先度の高い4剤を確認（「薬剤名 販売中止 2025 2026」）。
-- [ ] [2026-08-24] カテゴリ網羅チェック: diabetes.json（50剤、9カテゴリ）を確認。
-- [ ] [2026-08-24] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lockもstale残存し削除不可（Operation not permitted、08-13以降既知・継続）。今回もGIT_INDEX_FILE退避＋write-tree＋commit-tree＋refs/heads/master直接上書きでコミット成功（18283b6）。origin/masterより19コミット先行のまま未push。ユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-25] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lockもstale残存し削除不可（Operation not permitted、08-13以降既知・継続）。今回もGIT_INDEX_FILE退避＋write-tree＋commit-tree＋refs/heads/master直接上書きでコミット成功（eb47b48）。origin/masterより20コミット先行のまま未push。ユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-26] カテゴリ網羅チェック: arrhythmia.json（23剤、4カテゴリ）を確認。
-- [ ] [2026-08-26] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lockもstale残存し削除不可（Operation not permitted、08-13以降既知・継続）。今回もGIT_INDEX_FILE退避＋write-tree＋commit-tree＋refs/heads/master直接上書きでコミット成功（55de0d8）。origin/masterより6コミット先行のまま未push（前回記録の20から減少、原因不明・要確認）。ユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-27] フィールド欠損チェック・統一感チェック: arrhythmia.json（全23件）を確認。
-- [ ] [2026-08-27] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lockもstale残存し削除不可（Operation not permitted、08-13以降既知・継続）。ユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-28] 販売中止チェック: antibiotics.json残り6剤（セフポドキシム プロキセチル・セフォペラゾン/スルバクタム・イミペネム/シラスタチン/レレバクタム・テビペネム ピボキシル・ドリペネム・ビアペネム）をWeb検索で確認（「薬剤名 販売中止 2025 2026」）。
-- [ ] [2026-08-28] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lockもstale残存し削除不可（Operation not permitted、08-13以降既知・継続）。ユーザー側でのcredential設定（gh authまたはPAT配置）およびstale lockファイルの手動削除が必要。
-- [ ] [2026-08-29] カテゴリ網羅チェック: hf.json（心不全、全33件）を確認。
-- [ ] [2026-08-29] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lockもstale残存し削除不可（Operation not permitted、08-13以降既知・継続）。加えて今回、作業ツリーにapp.js・data/allergy.json・data/antifungals.json・checks/pending.mdの未コミット変更が既に存在（このroutine実行前から、原因不明）。checks/pending.md以外はroutineの管轄外（data/*.json編集禁止のため）のため今回はコミット対象外とし、そのまま維持。ユーザー側でのcredential設定・stale lock削除・および他ファイルの未コミット変更の確認が必要。
-- [ ] [2026-08-30] フィールド欠損チェック・統一感チェック: blood.json（血液、全32件）を確認。
-- [ ] [2026-08-30] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lock・.git/index.lockもstale残存し削除不可（Operation not permitted、08-13以降既知・継続、今回も削除試行するも失敗）。加えて作業ツリーにapp.js・data/allergy.json・data/antifungals.json・その他複数data/*.jsonの未コミット変更が存在（08-29から継続、原因不明）。checks/pending.md以外はroutineの管轄外のため今回もコミット対象外。ユーザー側でのcredential設定・stale lock削除・未コミット変更の確認が必要。
-- [ ] [2026-08-31] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lock・.git/index.lockもstale残存（08-13以降既知・継続）。加えて作業ツリーにapp.js・data/*.json多数（allergy・antifungals・antiseptic・antivirals・arrhythmia・derma・endocrine・ent・gi・gyneco・immune・liver・oncology・ophthalmo・ortho・pain・sleep_anxiety・urology）・scripts/pmda_cache.jsonの未コミット変更が存在（08-29から拡大継続、原因不明）。checks/pending.md以外はroutineの管轄外のため今回もコミット対象外。ユーザー側でのcredential設定・stale lock削除・未コミット変更の確認が必要。
-- [ ] [2026-09-01] インフラ継続: git push origin masterが引き続き失敗（`fatal: could not read Username for 'https://github.com'`、08-04以降と同一原因）。.git/HEAD.lock・.git/index.lockもstale残存し削除不可（Operation not permitted、08-13以降既知・継続、今回も削除試行するも失敗）。作業ツリーの未コミット変更（app.js・data/*.json多数・scripts/pmda_cache.json）も継続。加えて今回、checks/pending.mdのgit indexにステージされた内容がworking tree版と乖離（古い/欠落版が誤ってステージされていた形跡）を確認・git resetもindex.lockのため実行不可。checks/pending.md以外はroutineの管轄外のため今回もコミット対象外。ユーザー側でのcredential設定・stale lock削除・git index状態の確認が必要。
-- [ ] [2026-09-02] フィールド欠損チェック・統一感チェック: derma.json（全39件）を確認。
-- [ ] [2026-09-04] カテゴリ網羅チェック: gyneco.json（全31件、HRT・更年期6／子宮内膜症4／OC・避妊8／不妊治療10／子宮筋腫1）。
-- [ ] [2026-09-06] 販売中止チェック: diabetes.json GLP-1RA注射薬3件を確認（チルゼパチド・エキセナチド・リキシセナチド、2026-09-03の続き）。
-- [ ] [2026-09-07] カテゴリ網羅チェック: immune.json（全29件、リウマチ・自己免疫疾患薬）を確認。
-- [ ] [2026-09-09] 販売中止チェック: diabetes.json SGLT2阻害薬3件を確認（ルセオグリフロジン・イプラグリフロジン・トホグリフロジン、2026-09-06の続き）。
-- [ ] [2026-09-10] カテゴリ網羅チェック: nutrition.json（全24件、ビタミン9／ミネラル・電解質8／経腸栄養剤6）を確認。
-- [ ] [2026-09-11] フィールド欠損チェック・統一感チェック: gi.json（全73件）を確認。
-- [ ] [2026-09-14] フィールド欠損チェック・統一感チェック: gyneco.json（全31件：HRT・更年期6／子宮内膜症4／OC・避妊8／不妊治療10／子宮筋腫1・エステトロールとドロスピレノン単剤含む）を確認。
-- [ ] [2026-09-19] カテゴリ網羅チェック: sleep_anxiety.json（全87件：睡眠薬10／抗不安薬7／抗精神病薬定型5・非定型9／抗うつ薬14／気分安定薬4／認知症治療薬6／双極性障害そう状態7・うつ状態6／ADHD治療薬4／アルコール依存症治療薬5／禁煙補助薬3／むずむず脚症候群3）を確認。
-- [ ] [2026-09-20] フィールド欠損チェック・統一感チェック: liver.json（全11件：C型肝炎治療薬（DAA）3／B型肝炎治療薬3／肝庇護薬・その他5）を確認。
-- [ ] [2026-09-21] カテゴリ網羅チェック: steroid.json（全27件：経口ステロイド5／外用ステロイド12／点鼻ステロイド4／眼科用ステロイド4／貼付剤2）を確認。
-- [ ] [2026-09-22] フィールド欠損チェック・統一感チェック: nutrition.json（全23件：ビタミン・電解質・微量元素・経腸栄養剤）を確認。
-- [ ] [2026-09-13] カテゴリ網羅チェック: oncology.json（全10件、制吐薬（CINV）8件／骨修飾薬2件）を確認。
-- [ ] [2026-09-15] 販売中止チェック: diabetes.json インスリンアナログ超速効型3件を確認（インスリン アスパルト・インスリン リスプロ・インスリン グルリジン）。
-- [ ] [2026-09-16] カテゴリ網羅チェック: renal.json（全18件：ループ利尿薬3／チアジド系利尿薬3／カリウム保持性利尿薬4／高カリウム血症治療薬4／高リン血症治療薬4）を確認。
-- [ ] [2026-09-17] フィールド欠損チェック・統一感チェック: lifestyle.json（全33件：脂質異常症治療薬・高尿酸血症治療薬・骨粗鬆症治療薬）を確認。
-- [ ] [2026-09-24] カテゴリ網羅チェック: oncology.json（2026-09-23新設の乳がん内分泌療法4／前立腺がん内分泌療法3／経口分子標的薬3／経口フッ化ピリミジン2、計12件を含む全22件）を確認。
-- [ ] [2026-09-25] フィールド欠損チェック・統一感チェック: oncology.json（全22件：制吐薬(CINV)8／骨修飾薬2／乳がん内分泌療法4／前立腺がん内分泌療法3／経口分子標的薬3／経口フッ化ピリミジン2）を確認。
-- [ ] [2026-09-27] カテゴリ網羅チェック: diabetes.json（全50件：注射薬(GLP-1RA)6／超速効型インスリン5／速効型・中間型インスリン2／持続型インスリン5／混合型インスリン4／経口・代謝改善系6／経口・心腎保護系16〔SGLT2 6・DPP-4 8・フィネレノン・経口セマグルチド〕／経口・分泌促進系6〔SU3・グリニド3〕）の主要薬クラス収載状況を確認。
-- [ ] [2026-09-28] フィールド欠損チェック・統一感チェック: diabetes.json（全50件）を確認。
-- [ ] ヒト中間型NPH（ヒューマリンN/ノボリンN）：検索で日本糖尿病協会系「20260415_lilly_humulin.pdf」がヒット。2026-04付のヒューマリン関連お知らせ（供給/規格変更・販売中止の可能性）→本文未確認、要確認（薬価収載状況も併せて）。
-- [ ] エキセナチド（バイエッタ/ビデュリオン）：検索で確証得られず（日本での供給停止・薬価削除の一次情報未確認）。要再確認。
-- [ ] シプロヘプタジン（ペリアクチン）：第1世代、蕁麻疹・皮膚そう痒症で汎用。抜け。
-- [ ] クレマスチン（タベジール）：第1世代、アレルギー性鼻炎・蕁麻疹。抜け。
-- [ ] エメダスチン（レミカット）：第2世代カプセル。抜け（販売状況も要確認）。
-- [ ] ペミロラスト（アレギサール/ペミラストン）：メディエーター遊離抑制薬（トラニラスト・クロモグリク酸は収載済）。抜け。
-- [ ] スプラタスト（アイピーディ）：Th2サイトカイン阻害薬。抜け。
-- [ ] ベタメタゾン・d-クロルフェニラミン配合（セレスタミン）：アレルギー領域で汎用の配合薬。抜け（steroid.jsonにも無し）。
-- [ ] アドレナリン自己注射（エピペン）：アナフィラキシー補助治療。抜け（他JSONのアドレナリンは別用途）。
-- [ ] HAE治療薬（ラナデルマブ/ベロトラルスタット/C1インヒビター）：血管性浮腫。収載要否はユーザー判断。
+## 保留中（ユーザー判断済み・低優先）
+- [ ] [2026-06-19] 妊娠harmonize: 生物学的製剤のpregnancy △/× 混在（IL-17/IL-23系の×が過保守の可能性）。ユーザー方針で「気づいた時の作業」として保留。
+- [ ] [2026-10-05] 将来の削除予定: ノボ ノルディスクが2028年3月めどでレベミル（全規格）・ノボリンR/N/30R フレックスペン・ノボラピッド50ミックス・ノボラピッド フレックスタッチを販売中止予定。経過措置満了後に diabetes.json のインスリン デテミル削除、ヒトインスリン各brand欄からノボリン表記を外す（ヒューマリンは継続）。
 
-## 2026-10-01 A フィールド欠損・統一感チェック: allergy.json（34件）
-- [ ] NNT：allergy.jsonにNNTフィールド自体が存在せず全34件で欠損（他JSONはantiseptic.json等に`"NNT": null`あり。スキーマ不統一）。NNTはresponse_rate文中に記載のみ（2件）。フィールド化するか要判断。
-- [ ] evidence_url：全34件null。renal_gfrも全件null（腎機能別用量の未入力）。
-- [ ] 項目欠損：indicationが3件欠落。generation/structure/brain_occupancy/drowsiness/duration/response_rateは抗ヒスタミン薬18件のみ（他クラスは別項目で構成、許容範囲か要判断）。
-- [ ] brand表記の不統一：「レスタミン・ベナドリル」「ゼスラン・ニポラジン」「ピレチア・ヒベルナ」「シングレア・キプレス」（中点区切り併記）、「シダキュア・シダトレン」、「各種アレルゲンエキス（施設調製）」（総称）。規格表記は全件なし。併記方式・総称の扱いを統一要。
-- [ ] 注意：作業ツリーにdata/*.json等の未コミット変更あり（ルールにより本ルーチンでは未対応・編集していない）。
+## 見送り（判断済み・再提起不要）
+- 院内投与の注射（LHRHデポ注・デガレリクス・フルベストラント・テジゾリド・ベダキリン・トブラマイシン）、器具用消毒薬（グルタラール・フタラール）、HAE治療薬、ファビピラビル
+- efficacy_star/NNTキー欠損（antivirals・antibiotics・antifungals・allergy）、allergy.jsonのスキーマ差・brand併記方式
 
-## 2026-10-02 販売中止チェック: allergy.json 抗ヒスタミン薬
-- [ ] 抜け候補：エメダスチン（レミカット/アレサガテープ等）がallergy.jsonに未登録。カテゴリ網羅チェックで要検討。
+## 未対応

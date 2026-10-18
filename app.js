@@ -369,8 +369,11 @@ const DOMAINS = {
     categories: [
       { key: '抗ヒスタミン薬',       label: '💊 抗ヒスタミン薬' },
       { key: 'ロイコトリエン拮抗薬', label: '🔵 ロイコトリエン拮抗薬' },
+      { key: 'TXA2/PGD2受容体拮抗薬', label: '🟣 TXA2/PGD2拮抗薬' },
       { key: '肥満細胞安定化薬',     label: '🛡 肥満細胞安定化薬' },
+      { key: 'Th2サイトカイン阻害薬', label: '🧬 Th2サイトカイン阻害薬' },
       { key: '生物学的製剤',         label: '💉 生物学的製剤' },
+      { key: 'アナフィラキシー補助治療', label: '🚨 アナフィラキシー（エピペン）' },
       { key: 'アレルゲン免疫療法',   label: '🌱 アレルゲン免疫療法' },
     ],
     defaultCat: '抗ヒスタミン薬',
@@ -437,6 +440,7 @@ const DOMAINS = {
       { key: 'トリアゾール系',   label: '🟣 トリアゾール系' },
       { key: 'エキノカンジン系', label: '🟢 エキノカンジン系' },
       { key: 'その他',           label: '💊 その他' },
+      { key: '外用抗真菌薬',     label: '🧴 外用抗真菌薬' },
       { key: 'AF_CANDIDA',     label: '🍄 カンジダ' },
       { key: 'AF_ASPERGILLUS', label: '🍄 アスペルギルス' },
       { key: 'AF_CRYPTO',      label: '🍄 クリプトコッカス' },
@@ -444,7 +448,7 @@ const DOMAINS = {
       { key: 'AF_DERM',        label: '🍄 皮膚糸状菌' },
     ],
     categoryGroups: [
-      { key: 'byClass',    label: 'クラス別',  cats: ['ポリエン系', 'トリアゾール系', 'エキノカンジン系', 'その他'] },
+      { key: 'byClass',    label: 'クラス別',  cats: ['ポリエン系', 'トリアゾール系', 'エキノカンジン系', 'その他', '外用抗真菌薬'] },
       { key: 'byOrganism', label: '対象菌別',  cats: ['AF_CANDIDA', 'AF_ASPERGILLUS', 'AF_CRYPTO', 'AF_MUCOR', 'AF_DERM'] },
     ],
     defaultGroup: 'byClass',
@@ -528,7 +532,7 @@ const DOMAINS = {
 };
 
 // ===== 抗結核薬リスト（対象菌別タブ AB_TB 用） =====
-const AB_TB_DRUGS = ['イソニアジド', 'ピラジナミド', 'エタンブトール', 'ストレプトマイシン', 'リファンピシン', 'リファブチン', 'エンビオマイシン', 'カナマイシン'];
+const AB_TB_DRUGS = ['イソニアジド', 'ピラジナミド', 'エタンブトール', 'ストレプトマイシン', 'リファンピシン', 'リファブチン', 'カナマイシン'];
 
 // ===== 心不全作用機序分類マップ（薬剤名 → MXクラスキー） =====
 const HF_CLASS_MAP = {
@@ -2069,6 +2073,19 @@ const ALLERGY_MCS_ROWS = [
   { label: '⚠ 注意事項',            field: 'caution',         type: 'caution' },
 ];
 
+const ALLERGY_EPI_ROWS = [
+  { label: '作用機序',               field: 'mechanism',       type: 'mech'    },
+  { label: '適応',                   field: 'indication',      type: 'mech'    },
+  { label: '効果スコア',             field: 'efficacy_star',   type: 'stars'   },
+  { label: '即効性',                 field: 'onset',           type: 'accent'  },
+  { label: '使用方法',               field: 'administration',  type: 'val'     },
+  { label: '妊娠｜授乳',     fields: ['pregnancy', 'lactation'], type: 'safety_pair' },
+  { label: '腎機能｜透析性', fields: ['renal_gfr', 'dialysis'], type: 'safety_pair' },
+  { label: '使い分けポイント',       field: 'guideline_rank',  type: 'usecase' },
+  { label: 'エビデンス出典',         field: 'evidence',        type: 'evidence'},
+  { label: '⚠ 注意事項',            field: 'caution',         type: 'caution' },
+];
+
 const ALLERGY_BIO_ROWS = [
   { label: 'ターゲット分子',         field: 'target_molecule', type: 'mech'    },
   { label: '作用機序',               field: 'mechanism',       type: 'mech'    },
@@ -2529,6 +2546,9 @@ function getRowDefs(category) {
   if (category === '抗ヒスタミン薬')       return ALLERGY_ANTIHIST_ROWS;
   if (category === 'ロイコトリエン拮抗薬') return ALLERGY_LTRA_ROWS;
   if (category === '肥満細胞安定化薬')     return ALLERGY_MCS_ROWS;
+  if (category === 'TXA2/PGD2受容体拮抗薬') return ALLERGY_LTRA_ROWS;
+  if (category === 'Th2サイトカイン阻害薬') return ALLERGY_MCS_ROWS;
+  if (category === 'アナフィラキシー補助治療') return ALLERGY_EPI_ROWS;
   if (category === '生物学的製剤')         return ALLERGY_BIO_ROWS;
   if (category === 'アレルゲン免疫療法')   return ALLERGY_AIT_ROWS;
   // 呼吸器
