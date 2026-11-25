@@ -768,5 +768,27 @@
     "lactation": "×",
     "renal_gfr": null,
     "dialysis": null
+  },
+  {
+    "name": "ダプロデュスタット",
+    "brand": "ダーブロック",
+    "category": "ESA（腎性貧血）",
+    "class": "HIF-PH阻害薬（経口・1日1回）",
+    "action_type": "腎性貧血（保存期・透析期）",
+    "mechanism": "HIF-プロリン水酸化酵素を阻害してHIFを安定化させ、内因性エリスロポエチン産生と鉄利用を高める",
+    "efficacy_star": 4,
+    "placebo_onset": "Hb維持はESA（ダルベポエチン）に非劣性（ASCEND-D・ASCEND-ND）",
+    "placebo_sleep": "経口で注射が不要。鉄代謝も改善",
+    "NNT": null,
+    "onset_time": "数週（Hb上昇）",
+    "duration_hours": "保存期：1日1回2mgまたは4mgから。透析：1日1回4mgから。Hbを見て調節（最大24mg）",
+    "guideline_rank": "HIF-PH阻害薬の一つ。ESA注射の通院負担を減らしたい保存期CKDなどで。悪性腫瘍・増殖網膜症のある例では慎重に",
+    "evidence": "ASCEND-D（NEJM 2021 PMID:34739194）; 添付文書",
+    "evidence_url": null,
+    "caution": "血栓塞栓症。悪性腫瘍の増悪の懸念。増殖糖尿病網膜症・加齢黄斑変性の悪化。CYP2C8強阻害薬（クロピドグレル等）で血中濃度上昇",
+    "pregnancy": "×",
+    "lactation": "×",
+    "renal_gfr": null,
+    "dialysis": "無"
   }
 ]

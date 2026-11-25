@@ -102,6 +102,8 @@ const DOMAINS = {
     categories: [
       { key: '前立腺肥大', label: '🔵 前立腺肥大' },
       { key: '過活動膀胱', label: '🔶 過活動膀胱' },
+      { key: '排尿障害・頻尿（その他）', label: '🚻 排尿障害・頻尿（その他）' },
+      { key: '尿路結石', label: '🪨 尿路結石' },
       { key: 'ED',         label: '💊 勃起不全（ED）' },
     ],
     defaultCat: '前立腺肥大',
@@ -135,6 +137,7 @@ const DOMAINS = {
       { key: '加齢黄斑変性', label: '🔬 加齢黄斑変性' },
       { key: 'ドライアイ',   label: '💧 ドライアイ' },
       { key: '感染性眼疾患', label: '🦠 感染性眼疾患' },
+      { key: '抗炎症・白内障点眼', label: '💊 抗炎症・白内障点眼' },
     ],
     defaultCat: '緑内障',
     headBg:       'linear-gradient(180deg, #ecfeff 0%, #cffafe 100%)',
@@ -359,6 +362,8 @@ const DOMAINS = {
       { key: '機能性消化管疾患',   label: '🔄 機能性消化管疾患' },
       { key: '潰瘍性大腸炎・クローン病', label: '🧬 潰瘍性大腸炎・クローン病' },
       { key: '消化器系漢方',       label: '🌿 消化器系漢方' },
+      { key: '痔疾用薬',           label: '🍑 痔疾用薬' },
+      { key: '腸管洗浄剤（検査前処置）', label: '🧴 腸管洗浄剤（検査前処置）' },
     ],
     defaultCat: '便秘薬',
     headBg:       'linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%)',
@@ -444,6 +449,7 @@ const DOMAINS = {
       { key: 'エキノカンジン系', label: '🟢 エキノカンジン系' },
       { key: 'その他',           label: '💊 その他' },
       { key: '外用抗真菌薬',     label: '🧴 外用抗真菌薬' },
+      { key: '腟・口腔カンジダ', label: '🩷 腟・口腔カンジダ' },
       { key: 'AF_CANDIDA',     label: '🍄 カンジダ' },
       { key: 'AF_ASPERGILLUS', label: '🍄 アスペルギルス' },
       { key: 'AF_CRYPTO',      label: '🍄 クリプトコッカス' },
@@ -451,7 +457,7 @@ const DOMAINS = {
       { key: 'AF_DERM',        label: '🍄 皮膚糸状菌' },
     ],
     categoryGroups: [
-      { key: 'byClass',    label: 'クラス別',  cats: ['ポリエン系', 'トリアゾール系', 'エキノカンジン系', 'その他', '外用抗真菌薬'] },
+      { key: 'byClass',    label: 'クラス別',  cats: ['ポリエン系', 'トリアゾール系', 'エキノカンジン系', 'その他', '外用抗真菌薬', '腟・口腔カンジダ'] },
       { key: 'byOrganism', label: '対象菌別',  cats: ['AF_CANDIDA', 'AF_ASPERGILLUS', 'AF_CRYPTO', 'AF_MUCOR', 'AF_DERM'] },
     ],
     defaultGroup: 'byClass',
@@ -1957,6 +1963,21 @@ const GI_ACID_ROWS = [
   { label: '⚠ 注意事項',            field: 'caution',             type: 'caution'},
 ];
 
+const GI_STD_ROWS = [
+  { label: '適応',                   field: 'action_type',         type: 'mech'   },
+  { label: '作用機序',               field: 'mechanism',           type: 'mech'   },
+  { label: '有効性',                 field: 'placebo_onset',       type: 'accent' },
+  { label: '特徴',                   field: 'placebo_sleep',       type: 'accent' },
+  { label: '効果スコア',             field: 'efficacy_star',       type: 'stars'  },
+  { label: '効果発現',               field: 'onset_time',          type: 'val'    },
+  { label: '用法・用量',             field: 'duration_hours',      type: 'val'    },
+  { label: '妊娠｜授乳',     fields: ['pregnancy', 'lactation'], type: 'safety_pair' },
+  { label: '腎機能｜透析性', fields: ['renal_gfr', 'dialysis'], type: 'safety_pair' },
+  { label: '使い分けポイント',       field: 'guideline_rank',      type: 'usecase'},
+  { label: 'エビデンス出典',         field: 'evidence',            type: 'evidence'},
+  { label: '⚠ 注意事項',            field: 'caution',             type: 'caution'},
+];
+
 const GI_HP_ROWS = [
   { label: '適応',                   field: 'action_type',         type: 'mech'   },
   { label: '作用機序',               field: 'mechanism',           type: 'mech'   },
@@ -2514,12 +2535,12 @@ function getRowDefs(category) {
   if (category === '高尿酸血症治療薬')   return HYPERURICEMIA_ROWS;
   if (category === '骨粗鬆症') return OSTEOPOROSIS_ROWS;
   if (['甲状腺', '下垂体', '副甲状腺'].includes(category)) return THYROID_ROWS;
-  if (['前立腺肥大', '過活動膀胱', 'ED'].includes(category)) return UROLOGY_ROWS;
+  if (['前立腺肥大', '過活動膀胱', 'ED', '排尿障害・頻尿（その他）', '尿路結石'].includes(category)) return UROLOGY_ROWS;
   if (['ループ利尿薬', 'チアジド系利尿薬', 'カリウム保持性利尿薬'].includes(category)) return RENAL_ROWS;
   if (category === '高カリウム血症治療薬') return HYPERKALEMIA_ROWS;
   if (category === '高リン血症治療薬')     return HYPERPHOSPHATEMIA_ROWS;
   if (category === 'CKD（保存期）・MBD')   return CKD_ROWS;
-  if (['緑内障', '加齢黄斑変性', 'ドライアイ'].includes(category)) return OPHTHALMO_ROWS;
+  if (['緑内障', '加齢黄斑変性', 'ドライアイ', '抗炎症・白内障点眼'].includes(category)) return OPHTHALMO_ROWS;
   if (category === '感染性眼疾患') return OPHTHALMO_ROWS;
   if (['アトピー性皮膚炎', '乾癬', 'ざ瘡・外用薬', '円形脱毛症', '皮膚感染症・外用抗菌薬', 'スキンケア・保湿剤', '疥癬'].includes(category)) return DERMA_ROWS;
   if (category === '消毒薬') return DERMA_ROWS;
@@ -2559,6 +2580,7 @@ function getRowDefs(category) {
   if (category === '機能性消化管疾患')   return GI_FGD_ROWS;
   if (category === '潰瘍性大腸炎・クローン病') return GI_IBD_ROWS;
   if (category === '消化器系漢方')       return GI_KAMPO_ROWS;
+  if (['痔疾用薬', '腸管洗浄剤（検査前処置）'].includes(category)) return GI_STD_ROWS;
   if (category === '非オピオイド系')     return NON_OPIOID_ROWS;
   // 抗アレルギー薬
   if (category === '抗ヒスタミン薬')       return ALLERGY_ANTIHIST_ROWS;
