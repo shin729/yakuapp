@@ -152,6 +152,7 @@ const DOMAINS = {
       { key: '円形脱毛症',             label: '💈 円形脱毛症' },
       { key: '褥瘡治療薬',             label: '🩹 褥瘡治療薬' },
       { key: '皮膚感染症・外用抗菌薬', label: '🦠 皮膚感染症・外用抗菌薬' },
+      { key: '疥癬',                   label: '🪲 疥癬' },
       { key: 'スキンケア・保湿剤',     label: '💧 スキンケア・保湿剤' },
     ],
     defaultCat: 'アトピー性皮膚炎',
@@ -299,13 +300,14 @@ const DOMAINS = {
       { key: '抗凝固薬',          label: '🩸 抗凝固薬' },
       { key: '抗血小板薬',        label: '🧬 抗血小板薬' },
       { key: '血栓溶解薬',        label: '⚡ 血栓溶解薬' },
+      { key: '止血薬',            label: '🩹 止血薬' },
       { key: '鉄剤',              label: '🔴 鉄剤' },
       { key: 'ESA（腎性貧血）',   label: '💉 ESA（腎性貧血）' },
       { key: 'G-CSF',             label: '🦴 G-CSF' },
       { key: 'TPO受容体作動薬',   label: '🩸 TPO受容体作動薬' },
     ],
     categoryGroups: [
-      { key: 'coagulation',   label: '凝固系', cats: ['抗凝固薬', '抗血小板薬', '血栓溶解薬'] },
+      { key: 'coagulation',   label: '凝固系', cats: ['抗凝固薬', '抗血小板薬', '血栓溶解薬', '止血薬'] },
       { key: 'hematopoietic', label: '造血系', cats: ['鉄剤', 'ESA（腎性貧血）', 'G-CSF', 'TPO受容体作動薬'] },
     ],
     defaultGroup: 'coagulation',
@@ -352,6 +354,7 @@ const DOMAINS = {
       { key: '悪心・嘔吐',         label: '🤢 悪心・嘔吐' },
       { key: '下痢止め',           label: '🚽 下痢止め' },
       { key: '胃酸分泌抑制薬',     label: '🔴 胃酸分泌抑制薬' },
+      { key: 'H.pylori除菌',       label: '🦠 H.pylori除菌' },
       { key: '粘膜防御薬',         label: '🛡 粘膜防御薬' },
       { key: '機能性消化管疾患',   label: '🔄 機能性消化管疾患' },
       { key: '潰瘍性大腸炎・クローン病', label: '🧬 潰瘍性大腸炎・クローン病' },
@@ -1954,6 +1957,20 @@ const GI_ACID_ROWS = [
   { label: '⚠ 注意事項',            field: 'caution',             type: 'caution'},
 ];
 
+const GI_HP_ROWS = [
+  { label: '適応',                   field: 'action_type',         type: 'mech'   },
+  { label: '作用機序',               field: 'mechanism',           type: 'mech'   },
+  { label: '除菌率',                 field: 'placebo_onset',       type: 'accent' },
+  { label: '特徴',                   field: 'placebo_sleep',       type: 'accent' },
+  { label: '効果スコア',             field: 'efficacy_star',       type: 'stars'  },
+  { label: '用法・期間',             field: 'duration_hours',      type: 'val'    },
+  { label: '妊娠｜授乳',     fields: ['pregnancy', 'lactation'], type: 'safety_pair' },
+  { label: '腎機能｜透析性', fields: ['renal_gfr', 'dialysis'], type: 'safety_pair' },
+  { label: '使い分けポイント',       field: 'guideline_rank',      type: 'usecase'},
+  { label: 'エビデンス出典',         field: 'evidence',            type: 'evidence'},
+  { label: '⚠ 注意事項',            field: 'caution',             type: 'caution'},
+];
+
 const GI_MUCOSAL_ROWS = [
   { label: '主な作用',               field: 'action_type',         type: 'mech'   },
   { label: '作用機序',               field: 'mechanism',           type: 'mech'   },
@@ -2504,7 +2521,7 @@ function getRowDefs(category) {
   if (category === 'CKD（保存期）・MBD')   return CKD_ROWS;
   if (['緑内障', '加齢黄斑変性', 'ドライアイ'].includes(category)) return OPHTHALMO_ROWS;
   if (category === '感染性眼疾患') return OPHTHALMO_ROWS;
-  if (['アトピー性皮膚炎', '乾癬', 'ざ瘡・外用薬', '円形脱毛症', '皮膚感染症・外用抗菌薬', 'スキンケア・保湿剤'].includes(category)) return DERMA_ROWS;
+  if (['アトピー性皮膚炎', '乾癬', 'ざ瘡・外用薬', '円形脱毛症', '皮膚感染症・外用抗菌薬', 'スキンケア・保湿剤', '疥癬'].includes(category)) return DERMA_ROWS;
   if (category === '消毒薬') return DERMA_ROWS;
   if (category === '褥瘡治療薬') return WOUND_ROWS;
   if (['筋弛緩薬', '変形性関節症'].includes(category)) return ORTHO_ROWS;
@@ -2537,6 +2554,7 @@ function getRowDefs(category) {
   if (category === '悪心・嘔吐')         return GI_ANTIEMETIC_ROWS;
   if (category === '下痢止め')           return GI_ANTIDIARR_ROWS;
   if (category === '胃酸分泌抑制薬')     return GI_ACID_ROWS;
+  if (category === 'H.pylori除菌')       return GI_HP_ROWS;
   if (category === '粘膜防御薬')         return GI_MUCOSAL_ROWS;
   if (category === '機能性消化管疾患')   return GI_FGD_ROWS;
   if (category === '潰瘍性大腸炎・クローン病') return GI_IBD_ROWS;
