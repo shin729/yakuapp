@@ -264,28 +264,6 @@
     "dialysis": "有"
   },
   {
-    "name": "ドロネダロン",
-    "brand": "マルチャック",
-    "category": "心房細動（リズムコントロール）",
-    "class": "多チャネル遮断薬（非ヨウ素型・アミオダロン類似）",
-    "action_type": "器質的心疾患なし〜軽度の心房細動リズムコントロール",
-    "mechanism": "アミオダロンのヨウ素基を除いたアナログ。Na⁺・K⁺・Ca²⁺チャネルを複合的に遮断しβ遮断作用も持つ。ヨウ素非含有のため甲状腺・肺毒性がない",
-    "efficacy_star": 3,
-    "placebo_onset": "洞調律維持率 1年時点 約60〜65%（プラセボ比AF再発リスク25%低下）",
-    "placebo_sleep": "AF関連心血管入院・死亡の複合エンドポイント 24.5%低下（ATHENA試験）",
-    "NNT": 5,
-    "onset_time": "3〜6時間（経口）",
-    "duration_hours": "1日2回投与（T1/2 約13〜19時間）",
-    "guideline_rank": "器質的心疾患のない〜軽度（EF>35%・NYHA I-II）AFのリズムコントロール選択肢。アミオダロンより安全性が高いが効果はやや劣る。【重要禁忌】重症心不全（NYHA III-IV・EF<35%）・永続性AFには禁忌（ANDROMEDA試験：死亡率増加）。日本2012年承認",
-    "evidence": "ATHENA試験（NEJM 2009 PMID:19120403）",
-    "caution": "重症心不全（NYHA III-IV）・永続性AF禁忌。肝障害（重篤肝炎報告あり→肝機能モニタリング必須）。QTc延長。ワルファリン・ダビガトラン・シンバスタチンとの薬物相互作用",
-    "evidence_url": null,
-    "pregnancy": "×",
-    "lactation": "×",
-    "renal_gfr": null,
-    "dialysis": "無"
-  },
-  {
     "name": "プロパフェノン",
     "brand": "プロノン",
     "category": "心房細動（リズムコントロール）",
